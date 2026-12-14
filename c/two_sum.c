@@ -1,4 +1,5 @@
 #include <limits.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -19,13 +20,17 @@ static int hash(int key) {
   return h < 0 ? h + TABLE_SIZE : h;
 }
 
-static void insert(Node **table, int key, int val) {
+static bool insert(Node **table, int key, int val) {
   int idx = hash(key);
   Node *node = (Node *)malloc(sizeof(Node));
+  if (!node) {
+    return false;
+  }
   node->key = key;
   node->value = val;
   node->next = table[idx];
   table[idx] = node;
+  return true;
 }
 
 static Node *find(Node **table, int key) {
@@ -78,7 +83,12 @@ int *twoSum(int *nums, int numsSize, int target, int *returnSize) {
         return result;
       }
     }
-    insert(table, nums[i], i);
+
+    if (!insert(table, nums[i], i)) {
+      *returnSize = 0;
+      freeTable(table);
+      return NULL;
+    }
   }
 
   *returnSize = 0;
