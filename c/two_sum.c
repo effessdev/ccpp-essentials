@@ -1,4 +1,5 @@
 #include <limits.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 /**
@@ -83,4 +84,16 @@ int *twoSum(int *nums, int numsSize, int target, int *returnSize) {
   *returnSize = 0;
   freeTable(table);
   return NULL;
+}
+
+int main() {
+  int nums[5] = {1, 2, 3, 4, 5};
+  int returnSize = 0;
+  int *result = twoSum(&nums[0], 5, 3, &returnSize);
+  if (result != NULL) {
+    printf("%d, %d\n", result[0], result[1]);
+    free(result);
+  } else {
+    printf("No two sum solution found\n");
+  }
 }

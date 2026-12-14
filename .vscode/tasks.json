@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile and run active C file",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [[ \"${file}\" != *.c ]]; then echo '✖ Not a C file: ${fileBasename}. Open a .c file and press Ctrl+Shift+B again.'; exit 0; else gcc -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" && \"${fileDirname}/${fileBasenameNoExtension}\"; fi"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "if (\"${file}\" -notmatch \"\\.c$\") { Write-Host \"✖ Not a C file: ${fileBasename}. Open a .c file and press Ctrl+Shift+B again.\"; exit 0 } else { gcc -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"; if ($LASTEXITCODE -eq 0) { & \"${fileDirname}/${fileBasenameNoExtension}.exe\" } }"
+        ]
+      },
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
