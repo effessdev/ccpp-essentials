@@ -86,6 +86,10 @@ int *twoSum(int *nums, int numsSize, int target, int *returnSize) {
   return NULL;
 }
 
+// ==============================================
+//  TEST
+// ==============================================
+
 int main() {
   int nums[5] = {1, 2, 3, 4, 5};
   int returnSize = 0;
